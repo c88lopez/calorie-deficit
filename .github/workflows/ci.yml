@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  branch-name:
+    name: Branch name carries a Linear issue
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - name: Require a me-<number> segment
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          if echo "$BRANCH" | grep -qE '(^|/)me-[0-9]+'; then
+            echo "OK: '$BRANCH' references a Linear issue."
+          else
+            echo "::error::Branch '$BRANCH' has no 'me-<number>' segment."
+            echo "Every change needs a Linear issue. Create one, then use the"
+            echo "branch name Linear generates for it (copy it from the issue)."
+            exit 1
+          fi
+
+  checks:
+    name: Lint, typecheck, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
