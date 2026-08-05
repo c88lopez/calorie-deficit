@@ -35,3 +35,10 @@ npm test
 No work without a Linear issue. Every branch uses the branch name Linear
 generates for the issue (it contains a `me-<number>` segment); CI rejects
 pull requests from branches without one.
+
+## Adding dependencies
+
+After any `npm install <pkg>` on macOS, run `npm run lock:rebuild` before
+committing — npm's incremental installs drop Linux-only optional packages
+from the lockfile (npm/cli optional-deps bug), which breaks `npm ci` on the
+CI runner.
