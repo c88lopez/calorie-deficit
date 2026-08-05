@@ -14,6 +14,13 @@ Tracked in Linear: [Calorie Deficit project](https://linear.app/crislo/project/c
 - Vercel Blob for meal photos; AI SDK (Software Development Kit) via the Vercel AI Gateway
 - USDA (United States Department of Agriculture) FoodData Central for food data
 
+## Deployment
+
+Hosted on Vercel (project `calorie-deficit` under the personal account).
+Production: **https://calorie-deficit-rosy.vercel.app** — merges to `main`
+deploy there; every PR gets its own preview URL. Environment variables live
+in Vercel (`vercel env pull .env.local`), never in git.
+
 ## Development
 
 ```bash
